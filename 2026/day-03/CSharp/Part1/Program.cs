@@ -12,17 +12,13 @@ internal static class Program
 
     class Grid(TileType[,] types)
     {
-        private readonly TileType[,] _types = types;
-        
-        public TileType this[int row, int col] =>  _types[row, col];
-
         private IEnumerable<(int row, int col)> EnumeratePossibleTopLeftCoords()
         {
-            for (int h = 0; h < _types.GetLength(0) - 1; h++)
+            for (int h = 0; h < types.GetLength(0) - 1; h++)
             {
-                for (int w = 0; w < _types.GetLength(1) - 1; w++)
+                for (int w = 0; w < types.GetLength(1) - 1; w++)
                 {
-                    if (_types[h, w] == TileType.Tree)
+                    if (types[h, w] == TileType.Tree)
                     {
                         yield return (h, w);
                     }
@@ -36,14 +32,14 @@ internal static class Program
             
             foreach (var (tlh, tlw) in EnumeratePossibleTopLeftCoords())
             {
-                for (int w = tlw + 1; w < _types.GetLength(1); w++)
+                for (int w = tlw + 1; w < types.GetLength(1); w++)
                 {
                     var offset = w - tlw;
                     
-                    if (_types[tlh, tlw + offset] == TileType.Ground) continue;
-                    if (tlh + offset >= _types.GetLength(0)) continue;
-                    if (_types[tlh + offset, tlw] == TileType.Ground) continue;
-                    if (_types[tlh + offset, tlw + offset] == TileType.Tree) count++;
+                    if (types[tlh, tlw + offset] == TileType.Ground) continue;
+                    if (tlh + offset >= types.GetLength(0)) continue;
+                    if (types[tlh + offset, tlw] == TileType.Ground) continue;
+                    if (types[tlh + offset, tlw + offset] == TileType.Tree) count++;
                 }
             }
             
