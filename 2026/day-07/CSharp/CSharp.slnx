@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="Part1/Part1.csproj" />
+  <Project Path="Part2/Part2.csproj" />
 </Solution>
